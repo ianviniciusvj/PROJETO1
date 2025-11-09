@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package grpcCalc;
+
+// Mensagens
+message CalcRequest {
+  double x = 1;
+  double y = 2;
+}
+
+message CalcResponse {
+  double resultado = 1;
+}
+
+// Serviço
+service Calculadora {
+  rpc Somar (CalcRequest) returns (CalcResponse);
+  rpc Subtrair (CalcRequest) returns (CalcResponse);
+  rpc Multiplicar (CalcRequest) returns (CalcResponse);
+  rpc Dividir (CalcRequest) returns (CalcResponse);
+}
